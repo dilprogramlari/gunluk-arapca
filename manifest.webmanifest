@@ -1,7 +1,7 @@
 {
  "name": "Günlük Arapça Konuşma",
  "short_name": "Arapça",
- "description": "Günlük hayatta ve hac-umrede kullanılan Arapça cümleler; harekeli yazılış, Türkçe okunuş, anlam ve sesiyle.",
+ "description": "Günlük hayatta ve hac-umrede kullanılan Arapça cümleler; Mekke ve Medine için Hicaz ağzı ve cebe konacak kartlar; harekeli yazılış, Türkçe okunuş, anlam ve sesiyle.",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
