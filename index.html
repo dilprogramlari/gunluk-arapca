@@ -139,6 +139,9 @@ main{padding-block:16px 40px}
 .ist-rapor{white-space:pre-wrap;font-family:inherit;background:var(--bg);border:1px solid var(--cizgi);border-radius:8px;padding:10px 12px;margin:0 0 12px}
 .seviye{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--ana-acik);color:var(--ana);vertical-align:middle;letter-spacing:.03em}
 .hedef{margin:8px 0 0;color:var(--soluk);max-width:65ch}
+.ekler{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ek{display:inline-flex;align-items:center;border:1px solid var(--ana);color:var(--ana);border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:600;font-size:15px}
+.ek:hover,.ek:focus-visible{background:var(--ana);color:var(--ana-metin)}
 .tekrar-kart{display:block;width:100%;text-align:left;margin:0 0 14px;padding:14px 16px;border:2px solid var(--ana);background:var(--ana-acik);border-radius:14px;font-size:17px}
 .kipler{justify-content:center}
 .kipler button.aktif{background:var(--ana);color:var(--ana-metin);border-color:var(--ana)}
@@ -186,7 +189,7 @@ main{padding-block:16px 40px}
 
 <script src="veri.js"></script>
 <script>
-const DIL = {"ad": "Arapça", "kod": "ar-SA", "a": "Ahmed", "b": "Meryem", "site": "https://dilprogramlari.github.io/gunluk-arapca/", "waMetni": "Günlük Arapça Konuşma: hac ve umre bölümüyle birlikte durum durum Arapça cümleler, diyaloglar ve dil kalıpları; harekeli yazılış, Türkçe okunuş ve sesiyle. Ücretsiz, telefonda açılır:", "tarih": "2026-12-03", "yon": "rtl", "sesOnbellek": "arapca-ses", "onek": "arapca", "tasima": {}, "yenilikler": ["🕋 Yeni: Hicaz Ağzı konuları (Harem ve Yol · Taksi ve Otel · Alışveriş, Yemek ve Acil · Medine). Mekke ve Medine'de halkın konuştuğu gibi 85 cümle; okunuşlar Hicaz söyleyişiyle.", "🔍 Bütün içerik yeniden denetlendi; birkaç cümle ve anlam düzeltildi. 'Bildim', favori ve tekrar kayıtlarınız korunarak yeni cümlelere taşındı.", "🔁 Aralıklı tekrar: ana sayfada 'Bugün tekrar zamanı gelen cümleler' düğmesi; bildikleriniz daha uzun aralıkla geri gelir.", "🎧 Pratik'te yeni alıştırmalar: Dinle ve seç, Kelime testi; söylerken 💡 ipucu alabilirsiniz.", "🆕 Yeni konular: Konuşma Stratejileri ve Kendimi ve Ailemi Anlatıyorum. Her konuda seviye (A1/A2) ve hedef var.", "Aa düğmesiyle yazıyı büyütebilirsiniz; telefonda menü sadeleşti.", "✔️ Uzman incelemesiyle cümle ve okunuşlar düzeltildi.", "⚡ Güncellemelerde artık yalnızca değişen sesler iner; internetsiz kurulum kaldığı yerden devam eder."]};
+const DIL = {"ad": "Arapça", "kod": "ar-SA", "a": "Ahmed", "b": "Meryem", "site": "https://dilprogramlari.github.io/gunluk-arapca/", "waMetni": "Günlük Arapça Konuşma: hac ve umre bölümüyle birlikte durum durum Arapça cümleler, diyaloglar ve dil kalıpları; harekeli yazılış, Türkçe okunuş ve sesiyle. Ücretsiz, telefonda açılır:", "tarih": "2026-12-03", "yon": "rtl", "sesOnbellek": "arapca-ses", "onek": "arapca", "tasima": {}, "yenilikler": ["🕋 Yeni: Hicaz Ağzı konuları (Harem ve Yol · Taksi ve Otel · Alışveriş, Yemek ve Acil · Medine). Mekke ve Medine'de halkın konuştuğu gibi 85 cümle; okunuşlar Hicaz söyleyişiyle. Bu konuların sayfasında cebe konacak Umre ve Medine kartları var: yazdırmak için PDF, telefonda bakmak için görsel.", "🔍 Bütün içerik yeniden denetlendi; birkaç cümle ve anlam düzeltildi. 'Bildim', favori ve tekrar kayıtlarınız korunarak yeni cümlelere taşındı.", "🔁 Aralıklı tekrar: ana sayfada 'Bugün tekrar zamanı gelen cümleler' düğmesi; bildikleriniz daha uzun aralıkla geri gelir.", "🎧 Pratik'te yeni alıştırmalar: Dinle ve seç, Kelime testi; söylerken 💡 ipucu alabilirsiniz.", "🆕 Yeni konular: Konuşma Stratejileri ve Kendimi ve Ailemi Anlatıyorum. Her konuda seviye (A1/A2) ve hedef var.", "Aa düğmesiyle yazıyı büyütebilirsiniz; telefonda menü sadeleşti.", "✔️ Uzman incelemesiyle cümle ve okunuşlar düzeltildi.", "⚡ Güncellemelerde artık yalnızca değişen sesler iner; internetsiz kurulum kaldığı yerden devam eder."]};
 const V = window.VERI || [];
 window.SES = window.SES || {};
 const $ = s => document.querySelector(s);
@@ -435,6 +438,7 @@ function katSayfa(id, sekme){
     <button class="geri" data-git="">← Kategoriler</button>
     <div class="baslik"><span class="ik">${k.ikon}</span><div><h2>${esc(k.ad)}${k.seviye?` <span class="seviye">${esc(k.seviye)}</span>`:''}</h2><div class="tr">${esc(k.aciklama)}</div></div></div>
     ${k.hedef?`<p class="hedef">🎯 ${esc(k.hedef)}</p>`:''}
+    ${(k.ekler||[]).length?`<div class="ekler">${k.ekler.map(e=>`<a class="ek" href="${esc(e.dosya)}" target="_blank" rel="noopener">${esc(e.ad)}</a>`).join('')}</div>`:''}
     <div class="sekmeler" role="tablist">
       ${[...(k.ogren?[['ogren','📘 Öğren','-ogren']]:[]),['cumleler','💬 Cümleler',''],['kelimeler','📖 Kelimeler','-kelimeler'],...(k.diyalog?[['diyalog','🗨️ Diyalog','-diyalog']]:[]),['pratik','🎯 Pratik yap','-pratik']].map(([s,a,ek])=>
         `<button role="tab" aria-selected="${s===sekme}" class="${s===sekme?'aktif':''}" data-git="${id}${ek}">${a}</button>`).join('')}
